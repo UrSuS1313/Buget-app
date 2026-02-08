@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Buget — Cheltuieli & Venituri</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#111827" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="container">
+    <div class="header-row">
+      <h1>Buget</h1>
+      <button id="installBtn" class="btn secondary" hidden>Instalează</button>
+    </div>
+    <p class="muted">Adaugă zilnic cheltuieli și venituri pe categorii. Funcționează offline.</p>
+  </header>
+
+  <main class="container grid">
+    <section class="card">
+      <h2>Tranzacție nouă</h2>
+
+      <form id="txForm" class="form">
+        <label>
+          Data
+          <input type="date" id="date" required />
+        </label>
+
+        <label>
+          Tip
+          <select id="type">
+            <option value="income">Venit</option>
+            <option value="expense">Cheltuială</option>
+          </select>
+        </label>
+
+        <label>
+          Categorie
+          <select id="category" required></select>
+        </label>
+
+        <label>
+          Sumă (RON)
+          <input type="number" id="amount" step="0.01" min="0" required />
+        </label>
+
+        <label>
+          Notiță (opțional)
+          <input type="text" id="note" maxlength="120" placeholder="ex: pachet Marlboro" />
+        </label>
+
+        <button class="btn" type="submit">Adaugă</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Rapoarte pe lună</h2>
+
+      <div class="filters">
+        <label>
+          Luna
+          <input type="month" id="monthFilter" />
+        </label>
+        <label>
+          Categorie
+          <select id="categoryFilter">
+            <option value="">Toate</option>
+          </select>
+        </label>
+        <button id="clearFilters" class="btn secondary" type="button">Resetează</button>
+      </div>
+
+      <div class="summary">
+        <div class="pill income">
+          <div class="label">Venituri</div>
+          <div id="sumIncome" class="value">0</div>
+        </div>
+        <div class="pill expense">
+          <div class="label">Cheltuieli</div>
+          <div id="sumExpense" class="value">0</div>
+        </div>
+        <div class="pill balance">
+          <div class="label">Sold</div>
+          <div id="sumBalance" class="value">0</div>
+        </div>
+      </div>
+
+      <div class="report-grid mt">
+        <div>
+          <h3>Tranzacții (luna selectată)</h3>
+          <div id="txList" class="list"></div>
+        </div>
+        <div>
+          <h3>Pe categorii (luna selectată)</h3>
+          <div id="catReport" class="list"></div>
+          <div class="hint">Notă: raportul pe categorii ignoră filtrul de categorie (ca să vezi distribuția completă pe lună).</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Categorii</h2>
+
+      <form id="catForm" class="form inline">
+        <input type="text" id="newCategory" placeholder="ex: salariu, țigări" maxlength="40" required />
+        <button class="btn" type="submit">Adaugă categorie</button>
+      </form>
+
+      <div id="catList" class="list"></div>
+
+      <div class="hint">
+        Poți redenumi sau șterge categorii. (Nu poți șterge o categorie dacă există tranzacții pe ea.)
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Backup</h2>
+      <div class="backup">
+        <button id="exportBtn" class="btn secondary" type="button">Export JSON</button>
+        <label class="btn secondary file">
+          Import JSON
+          <input id="importFile" type="file" accept="application/json" hidden />
+        </label>
+        <button id="wipeBtn" class="btn danger" type="button">Șterge tot</button>
+      </div>
+      <p class="muted small">Backup-ul îți permite să muți datele pe alt dispozitiv.</p>
+    </section>
+  </main>
+
+  <footer class="container footer muted small">
+    Offline PWA • Datele sunt stocate local în browser
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js');
+    }
+  </script>
+</body>
+</html>
